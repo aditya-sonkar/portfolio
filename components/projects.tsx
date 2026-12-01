@@ -15,6 +15,7 @@ interface FeaturedProject {
     title: string;
     date: string;
     description: string;
+    notice?: string;
     category: string;
     colors: string[];
     link: string;
@@ -65,6 +66,7 @@ const featuredProjects: FeaturedProject[] = [
         date: "July 2026",
         description:
             "An identity management platform engineered for granular access control, intelligent policy evaluation, and secure enterprise governance.",
+        notice: "Currently rebuilding this website",
         category: "Web",
         colors: ["#af8d4d", "#f0ede1"],
         link: "https://citadel-iam.vercel.app/",
@@ -133,7 +135,7 @@ const remainingProjects: RemainingProject[] = [
     },
     {
         id: "citadel",
-        number: "02",
+        number: "03",
         title: "Citadel IAM",
         date: "July 2026",
         tech: "NextJS",
@@ -212,7 +214,7 @@ export default function Projects() {
             ref={sectionRef}
             id="selected_work"
             aria-labelledby="featured-heading"
-            className="w-full bg-[#e6e7e0] text-[#0a0a0a] px-6 py-8 md:px-16 md:py-14 overflow-hidden select-none"
+            className="w-full text-[var(--page-fg)] theme-text px-6 py-8 md:px-16 md:py-14 overflow-hidden select-none"
         >
             <div className="max-w-[1770px] mx-auto">
                 {/* Clean Editorial "Selected work" Header */}
@@ -220,7 +222,7 @@ export default function Projects() {
                     <h2
                         ref={headerRef}
                         id="featured-heading"
-                        className="w-full text-[clamp(2.75rem,8vw,8rem)] font-sans font-semibold tracking-[-0.03em] text-[#0a0a0a] leading-[0.9] whitespace-nowrap"
+                        className="w-full text-[clamp(2.75rem,8vw,8rem)] font-sans font-medium tracking-[-0.03em] text-[var(--page-fg)] leading-[0.9] whitespace-nowrap"
                     >
                         Selected Work
                     </h2>
@@ -241,18 +243,23 @@ export default function Projects() {
                                 {/* Project Information */}
                                 <div className="w-full lg:w-[38%] flex flex-col justify-between self-stretch">
                                     <div>
-                                        <span className="block text-xs uppercase tracking-widest text-neutral-700 font-mono mb-3">
+                                        <span className="block text-xs uppercase tracking-widest text-[var(--page-muted)] font-mono mb-3">
                                             {project.date}
                                         </span>
                                         <h3
                                             id={`project-${project.id}`}
-                                            className="text-3xl sm:text-4xl md:text-5xl font-sans font-medium tracking-tight text-[#0a0a0a] leading-[1.1]"
+                                            className="text-3xl sm:text-4xl md:text-5xl font-sans font-medium tracking-tight text-[var(--page-fg)] leading-[1.1]"
                                         >
                                             {project.title}
                                         </h3>
-                                        <p className="text-base sm:text-lg md:text-xl text-neutral-700 leading-relaxed mt-4 sm:mt-5 font-sans font-normal max-w-xl">
+                                        <p className="text-base sm:text-lg md:text-xl text-[var(--page-muted)] leading-relaxed mt-4 sm:mt-5 font-sans font-normal max-w-xl">
                                             {project.description}
                                         </p>
+                                        {project.notice && (
+                                            <p className="mt-5 text-xs sm:text-[13px] font-mono font-medium uppercase tracking-widest text-[var(--page-accent)]">
+                                                [{project.notice}]
+                                            </p>
+                                        )}
                                     </div>
 
                                     {/* Project Link / Arrow Button */}
@@ -262,16 +269,19 @@ export default function Projects() {
                                             href={project.link}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            aria-label={`View live project for ${project.title}`}
-                                            className="group inline-block cursor-pointer text-[#0a0a0a]"
+                                            aria-label={`Visit site - ${project.title}`}
+                                            className="group inline-flex items-center gap-2.5 cursor-pointer text-[var(--page-fg)] hover:opacity-70 transition-opacity duration-200"
                                         >
+                                            <span className="text-base sm:text-lg font-sans font-medium tracking-tight">
+                                                Visit site
+                                            </span>
                                             <svg
                                                 width="48"
                                                 height="50"
                                                 viewBox="0 0 48 50"
-                                                fill="#0a0a0a"
+                                                fill="currentColor"
                                                 xmlns="http://www.w3.org/2000/svg"
-                                                className="w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+                                                className="w-4 h-4 sm:w-[18px] sm:h-[18px] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                                             >
                                                 <path d="M33.9547 41.6812L0.160156 5.88553L5.7121 0L39.5067 35.7999V4.24673H47.3595V50H4.16902V41.6812H33.9547Z" />
                                             </svg>
@@ -282,7 +292,7 @@ export default function Projects() {
                                 {/* Project Assets (Images + Video Preview) */}
                                 <div className="w-full lg:w-[58%] flex flex-col gap-4">
                                     {project.video && (
-                                        <div className="w-full aspect-video bg-[#0a0a0a] rounded-sm overflow-hidden shadow-sm relative">
+                                        <div className="w-full aspect-video bg-[#0F0F14] rounded-sm overflow-hidden shadow-sm relative">
                                             <ProjectVideo src={project.video.src} poster={project.video.poster} />
                                         </div>
                                     )}
@@ -291,7 +301,7 @@ export default function Projects() {
                                         {project.images.map((img, idx) => (
                                             <div
                                                 key={idx}
-                                                className="w-full sm:w-48 md:w-56 aspect-video bg-[#0a0a0a] rounded-sm overflow-hidden relative group border border-[#0a0a0a]/10 shadow-xs transition-transform duration-300"
+                                                className="w-full sm:w-48 md:w-56 aspect-video bg-[#0F0F14] rounded-sm overflow-hidden relative group border border-[var(--page-border)] shadow-xs transition-transform duration-300"
                                             >
                                                 {img.src && (
                                                     <Image
@@ -314,45 +324,50 @@ export default function Projects() {
                 </div>
 
                 {/* Remaining Compact Showcases List */}
-                <div className="w-full border-t border-[#0a0a0a]/20 pt-10 md:pt-14">
-                    <h3 className="text-xs uppercase font-mono tracking-widest text-neutral-700 mb-6">
+                <div className="w-full border-t border-[var(--page-border)] pt-10 md:pt-14">
+                    <h3 className="text-xs uppercase font-mono tracking-widest text-[var(--page-muted)] mb-6">
                         Archive / Recent Showcases
                     </h3>
 
-                    <ul className="flex flex-col divide-y divide-[#0a0a0a]/15">
+                    <ul className="flex flex-col divide-y divide-[var(--page-border)]">
                         {remainingProjects.map((item) => (
                             <li key={item.id}>
                                 <a
                                     href={item.link}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="group flex flex-col sm:flex-row sm:items-center justify-between py-5 md:py-6 gap-4 hover:px-2 transition-all duration-300 cursor-pointer"
+                                    className="group flex items-center justify-between py-4 sm:py-6 gap-4 sm:hover:px-2 transition-all duration-300 cursor-pointer"
                                 >
-                                    <div className="flex items-center gap-6 sm:gap-10">
-                                        <span className="text-xs font-mono text-neutral-700 font-semibold">
+                                    <div className="flex items-baseline sm:items-center gap-4 sm:gap-10 min-w-0">
+                                        <span className="w-5 sm:w-6 shrink-0 text-xs font-mono text-[var(--page-muted)] font-semibold tabular-nums">
                                             {item.number}
                                         </span>
-                                        <h4 className="text-xl sm:text-2xl md:text-3xl font-sans font-medium tracking-tight text-[#0a0a0a] group-hover:text-neutral-700 transition-colors">
-                                            {item.title}
-                                        </h4>
+                                        <div className="flex flex-col min-w-0">
+                                            <h4 className="text-lg sm:text-2xl md:text-3xl font-sans font-medium tracking-tight text-[var(--page-fg)] group-hover:opacity-75 transition-opacity duration-300 truncate">
+                                                {item.title}
+                                            </h4>
+                                            <span className="sm:hidden text-[11px] font-mono uppercase tracking-wider text-[var(--page-subtle)] mt-1">
+                                                {item.date}
+                                            </span>
+                                        </div>
                                     </div>
 
-                                    <div className="flex items-center justify-between sm:justify-end gap-6 md:gap-12 pl-12 sm:pl-0">
-                                        <span className="text-xs font-mono uppercase text-neutral-700">
+                                    <div className="flex items-center justify-end gap-6 md:gap-12 shrink-0">
+                                        <span className="hidden sm:inline-block text-xs font-mono uppercase text-[var(--page-muted)]">
                                             {item.date}
                                         </span>
-                                        <span className="hidden md:inline-block text-xs font-mono uppercase text-neutral-700">
+                                        <span className="hidden md:inline-block text-xs font-mono uppercase text-[var(--page-muted)]">
                                             {item.tech}
                                         </span>
 
-                                        <div className="p-1 text-[#0a0a0a] transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">
+                                        <div className="p-1 text-[var(--page-fg)] transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">
                                             <svg
                                                 width="32"
                                                 height="34"
                                                 viewBox="0 0 48 50"
-                                                fill="#0a0a0a"
+                                                fill="currentColor"
                                                 xmlns="http://www.w3.org/2000/svg"
-                                                className="w-5 h-5 md:w-6 md:h-6"
+                                                className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6"
                                             >
                                                 <path d="M33.9547 41.6812L0.160156 5.88553L5.7121 0L39.5067 35.7999V4.24673H47.3595V50H4.16902V41.6812H33.9547Z" />
                                             </svg>

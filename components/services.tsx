@@ -162,13 +162,13 @@ export default function Services() {
             ref={containerRef}
             id="services"
             aria-labelledby="services-heading"
-            className="relative z-10 w-full bg-[#0a0a0a] text-[#e6e7e0] fill-[#e6e7e0] py-8 md:py-14 px-6 md:px-16 overflow-hidden selection:bg-[#e6e7e0] selection:text-[#0a0a0a]"
+            className="relative z-10 w-full text-[var(--page-fg)] fill-current theme-text py-8 md:py-14 px-6 md:px-16 overflow-hidden selection:bg-[#e6e7e0] selection:text-[#0F0F14]"
         >
             <div className="max-w-[1770px] mx-auto">
                 <div className="w-full mb-6 md:mb-10">
                     <h2
                         id="services-heading"
-                        className="w-full text-[clamp(2.75rem,8vw,8rem)] font-sans font-semibold tracking-[-0.03em] leading-[0.9] text-[#e6e7e0] whitespace-nowrap"
+                        className="w-full text-[clamp(2.75rem,8vw,8rem)] font-sans font-medium tracking-[-0.03em] leading-[0.9] text-[var(--page-fg)] whitespace-nowrap"
                     >
                         Services
                     </h2>
@@ -178,7 +178,7 @@ export default function Services() {
                 <ul className="w-full flex flex-col list-none p-0 m-0">
 
                     {/* --- COMPACT LEGEND BAR --- */}
-                    <li className="flex justify-between items-center text-[9px] md:text-[10px] font-mono uppercase tracking-[0.2em] text-neutral-400 pb-1.5">
+                    <li className="flex justify-between items-center text-[9px] md:text-[10px] font-mono uppercase tracking-[0.2em] text-[var(--page-muted)] pb-1.5">
                         <span>Service Name</span>
                         <div className="flex items-center gap-1.5">
                             <span>Click to get more info</span>
@@ -195,7 +195,7 @@ export default function Services() {
                                     ref={(el) => {
                                         lineRefs.current[index] = el;
                                     }}
-                                    className="w-full h-[1px] bg-[#e6e7e0] origin-left"
+                                    className="w-full h-[1px] bg-[var(--page-fg)] origin-left"
                                     style={{ width: "100%" }}
                                 />
 
@@ -209,7 +209,7 @@ export default function Services() {
 
                                     {/* Title and Icon */}
                                     <div className="flex items-center justify-between">
-                                        <h3 className="service-title text-lg sm:text-xl md:text-[22px] lg:text-[24px] font-sans font-medium tracking-normal text-[#e6e7e0]">
+                                        <h3 className="service-title text-lg sm:text-xl md:text-[22px] lg:text-[24px] font-sans font-medium tracking-normal text-[var(--page-fg)]">
                                             {service.title}
                                         </h3>
 
@@ -240,7 +240,7 @@ export default function Services() {
                                         className="h-0 opacity-0 overflow-hidden"
                                     >
                                         <div className="pt-3 pb-2 max-w-3xl">
-                                            <p className="text-xs sm:text-sm md:text-[15px] font-light leading-relaxed text-[#e6e7e0]/80 mb-3">
+                                            <p className="text-xs sm:text-sm md:text-[15px] font-light leading-relaxed text-[var(--page-muted)] mb-3">
                                                 {service.description}
                                             </p>
 
@@ -249,7 +249,7 @@ export default function Services() {
                                                 {service.frameworks.map((framework) => (
                                                     <div
                                                         key={framework}
-                                                        className="px-2.5 py-0.5 rounded-full border border-[#e6e7e0]/25 bg-[#0a0a0a] text-[#e6e7e0] text-[10px] sm:text-xs font-mono uppercase tracking-wider"
+                                                        className="px-2.5 py-0.5 rounded-full border border-[var(--page-border-strong)] bg-transparent text-[var(--page-fg)] text-[10px] sm:text-xs font-mono uppercase tracking-wider"
                                                     >
                                                         <span>{framework}</span>
                                                     </div>

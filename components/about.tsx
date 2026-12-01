@@ -15,11 +15,37 @@ const aboutText =
 
 export default function About() {
     const sectionRef = useRef<HTMLElement>(null);
+    const imageBoxRef = useRef<HTMLDivElement>(null);
+    const imageRef = useRef<HTMLDivElement>(null);
     const textRef = useRef<HTMLParagraphElement>(null);
 
     useGSAP(
         () => {
             if (!textRef.current || !sectionRef.current) return;
+
+            // 0. Reveal portrait image once when scrolled into view
+            if (imageRef.current && imageBoxRef.current) {
+                gsap.fromTo(
+                    imageRef.current,
+                    {
+                        clipPath: "inset(0% 100% 0% 0%)",
+                        x: -100,
+                        scale: 1.06,
+                    },
+                    {
+                        clipPath: "inset(0% 0% 0% 0%)",
+                        x: 0,
+                        scale: 1,
+                        duration: 0.75,
+                        ease: "power3.out",
+                        scrollTrigger: {
+                            trigger: imageBoxRef.current,
+                            start: "top 78%",
+                            once: true,
+                        },
+                    }
+                );
+            }
 
             // 1. Move text container smoothly up from below to the top mark
             gsap.fromTo(
@@ -39,16 +65,16 @@ export default function About() {
                 }
             );
 
-            // 2. Initial grey to white word-by-word reveal as user scrolls
+            // 2. Word-by-word opacity reveal (inherits adaptive theme text color cleanly)
             const words = textRef.current.querySelectorAll(".reveal-word");
             if (words.length > 0) {
                 gsap.fromTo(
                     words,
                     {
-                        color: "#525252",
+                        opacity: 0.32,
                     },
                     {
-                        color: "#ffffff",
+                        opacity: 1,
                         stagger: 0.1,
                         ease: "none",
                         scrollTrigger: {
@@ -68,20 +94,22 @@ export default function About() {
         <section
             ref={sectionRef}
             id="about"
-            className="w-full min-h-screen text-white px-6 md:px-16 py-20 sm:py-28 md:py-36 lg:py-44 flex items-center justify-center relative z-10"
+            className="w-full min-h-screen text-[var(--page-fg-strong)] theme-text px-6 md:px-16 py-20 sm:py-28 md:py-36 lg:py-44 flex items-center justify-center relative z-10"
         >
             <div className="max-w-[1770px] w-full mx-auto flex flex-col lg:flex-row items-start gap-10 lg:gap-16 xl:gap-20">
 
                 {/* 1. Left: Portrait Headshot Image */}
-                <div className="w-full sm:w-[380px] lg:w-[440px] xl:w-[480px] shrink-0">
-                    <div className="w-full aspect-[4/5] overflow-hidden rounded-sm bg-[#121212] shadow-sm">
-                        <Image
-                            src="/images/aditya_img.jpg"
-                            alt="Aditya Sonkar"
-                            width={520}
-                            height={650}
-                            className="w-full h-full object-cover object-center"
-                        />
+                <div ref={imageBoxRef} className="w-full sm:w-[380px] lg:w-[440px] xl:w-[480px] shrink-0">
+                    <div className="w-full aspect-[4/5] overflow-hidden rounded-sm">
+                        <div ref={imageRef} className="w-full h-full will-change-transform">
+                            <Image
+                                src="/images/aditya_img.jpg"
+                                alt="Aditya Sonkar"
+                                width={520}
+                                height={650}
+                                className="w-full h-full object-cover object-center"
+                            />
+                        </div>
                     </div>
                 </div>
 
@@ -93,7 +121,7 @@ export default function About() {
                     >
                         {aboutText.split(" ").map((word, idx) => (
                             <React.Fragment key={idx}>
-                                <span className="reveal-word text-[#525252]">
+                                <span className="reveal-word opacity-30">
                                     {word}
                                 </span>{" "}
                             </React.Fragment>

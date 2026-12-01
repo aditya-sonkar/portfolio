@@ -59,7 +59,7 @@ export default function Navbar() {
                         initial="rest"
                         animate="rest"
                         whileHover="hover"
-                        className="inline-flex items-center font-bold text-base sm:text-base md:text-sm tracking-wider"
+                        className="inline-flex items-center font-bold text-lg sm:text-lg md:text-base tracking-wider"
                     >
                         <Link href="/" className="inline-flex items-center">
                             <span>A</span>
@@ -67,7 +67,7 @@ export default function Navbar() {
                             <motion.span
                                 variants={{
                                     rest: { width: 0 },
-                                    hover: { width: 43 },
+                                    hover: { width: "auto" },
                                 }}
                                 transition={{ duration: 0.4, ease: "easeInOut" }}
                                 className="inline-block overflow-hidden whitespace-nowrap"
@@ -80,7 +80,7 @@ export default function Navbar() {
                             <motion.span
                                 variants={{
                                     rest: { width: 0 },
-                                    hover: { width: 50 },
+                                    hover: { width: "auto" },
                                 }}
                                 transition={{ duration: 0.4, ease: "easeInOut", delay: 0.1 }}
                                 className="inline-block overflow-hidden whitespace-nowrap"
@@ -104,8 +104,8 @@ export default function Navbar() {
 
                 <div className="ml-auto flex items-start gap-6 md:gap-12">
 
-                    <span className="hidden sm:inline-block whitespace-nowrap pt-0.5 text-[10px] opacity-100">
-                        [Available for work November, 2026]
+                    <span className="hidden sm:inline-block whitespace-nowrap pt-1 text-xs opacity-100">
+                        [Available for work December, 2026]
                     </span>
 
                     <ul className="hidden sm:flex shrink-0 flex-col gap-2 opacity-100 text-left">
@@ -159,7 +159,7 @@ export default function Navbar() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -20 }}
                         transition={{ duration: 0.25, ease: "easeInOut" }}
-                        className="fixed inset-0 z-40 bg-black/95 backdrop-blur-xl flex flex-col justify-between px-6 pt-32 pb-12 sm:hidden pointer-events-auto"
+                        className="fixed inset-0 z-40 bg-[#0F0F14]/95 backdrop-blur-xl flex flex-col justify-between px-6 pt-32 pb-12 sm:hidden pointer-events-auto"
                     >
                         <div className="flex flex-col gap-8 pt-4">
                             {navItems.map((item, idx) => (
@@ -199,9 +199,16 @@ export default function Navbar() {
 
                         <div className="flex flex-col gap-2 border-t border-neutral-800 pt-6">
                             <span className="text-[11px] text-neutral-400 tracking-wider">
-                                [AVAILABLE FOR WORK NOVEMBER, 2026]
+                                [AVAILABLE FOR WORK DECEMBER, 2026]
                             </span>
-                            <span className="text-xs text-neutral-500 font-sans normal-case">
+                            <a
+                                href="mailto:adityasonkar1204@gmail.com"
+                                onClick={() => setIsOpen(false)}
+                                className="text-xs text-neutral-300 hover:text-white font-sans normal-case transition-colors"
+                            >
+                                adityasonkar1204@gmail.com
+                            </a>
+                            <span className="text-xs text-neutral-400 font-sans normal-case">
                                 Aditya Sonkar — Full Stack Developer
                             </span>
                         </div>

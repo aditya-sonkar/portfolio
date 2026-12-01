@@ -1,8 +1,44 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0a0a0a;
+  --background: #0F0F14;
   --foreground: #e6e7e0;
+  --page-fg: #e6e7e0;
+  --page-fg-strong: #ffffff;
+  --page-muted: #a3a3a3;
+  --page-subtle: #d4d4d4;
+  --page-border: rgba(230, 231, 224, 0.18);
+  --page-border-strong: rgba(230, 231, 224, 0.35);
+  --page-accent: #f87171;
+}
+
+main[data-theme="light"] {
+  --page-fg: #0a0a0a;
+  --page-fg-strong: #0a0a0a;
+  --page-muted: #404040;
+  --page-subtle: #525252;
+  --page-border: rgba(10, 10, 10, 0.18);
+  --page-border-strong: rgba(10, 10, 10, 0.28);
+  --page-accent: #991b1b;
+}
+
+.theme-backdrop-light {
+  opacity: 0;
+  transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity;
+}
+
+main[data-theme="light"] .theme-backdrop-light {
+  opacity: 1;
+}
+
+@layer base {
+  .theme-text,
+  .theme-text * {
+    transition-property: color, border-color, background-color;
+    transition-duration: 650ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
 }
 
 @theme inline {
@@ -24,7 +60,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0D0D0D;
+    --background: #0F0F14;
     --foreground: #ededed;
   }
 }
@@ -39,8 +75,6 @@ body {
   color: var(--foreground);
   font-family: var(--font-neue-montreal), Arial, Helvetica, sans-serif;
 }
-
-@import "tailwindcss";
 
 @layer utilities {
   /* Hide scrollbar globally but keep scrolling enabled */
