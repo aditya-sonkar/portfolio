@@ -269,11 +269,11 @@ export default function Projects() {
                                             href={project.link}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            aria-label={`Visit site - ${project.title}`}
-                                            className="group inline-flex items-center gap-2.5 cursor-pointer text-[var(--page-fg)] hover:opacity-70 transition-opacity duration-200"
+                                            aria-label={`Visit - ${project.title}`}
+                                            className="group inline-flex items-center gap-2.5 sm:gap-3 cursor-pointer text-[var(--page-fg)] hover:opacity-70 transition-opacity duration-200"
                                         >
-                                            <span className="text-base sm:text-lg font-sans font-medium tracking-tight">
-                                                Visit site
+                                            <span className="text-lg sm:text-xl md:text-2xl font-sans font-medium uppercase tracking-wide leading-none">
+                                                VISIT
                                             </span>
                                             <svg
                                                 width="48"
@@ -281,7 +281,7 @@ export default function Projects() {
                                                 viewBox="0 0 48 50"
                                                 fill="currentColor"
                                                 xmlns="http://www.w3.org/2000/svg"
-                                                className="w-4 h-4 sm:w-[18px] sm:h-[18px] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                                                className="w-5 h-5 md:w-6 md:h-6 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
                                             >
                                                 <path d="M33.9547 41.6812L0.160156 5.88553L5.7121 0L39.5067 35.7999V4.24673H47.3595V50H4.16902V41.6812H33.9547Z" />
                                             </svg>
