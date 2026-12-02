@@ -18,32 +18,32 @@ interface ServiceItem {
 
 const servicesData: ServiceItem[] = [
     {
-        id: "website-design",
-        title: "Website Design",
-        description:
-            "Website designs that blend clean aesthetics with unconventional typography, drawing inspiration from streetwear, skate, and surf cultures. Modern, purposeful, and designed to elevate visual identity through sleek, adaptive layouts.",
-        frameworks: ["Adobe Photoshop", "Adobe Illustrator", "Figma"],
-    },
-    {
         id: "website-development",
         title: "Website Development",
         description:
-            "Custom designs brought to life through Next.js web development. Creating seamless, high-performance websites that bring life back into digital.",
-        frameworks: ["NextJS", "NodeJS", "Javascript", "ReactJS"],
+            "Custom designs engineered into fast, accessible web applications using React, Next.js, and TypeScript with clean, maintainable component architecture.",
+        frameworks: ["Next.js", "React.js", "TypeScript", "Tailwind CSS"],
     },
     {
         id: "website-animations",
         title: "Website Animations",
         description:
-            "Immersive animations that elevate user experience, add dynamic interactions, and highlight key content in a way that feels natural and elevates brand identity. Framer Motion, GSAP and Three.js.",
-        frameworks: ["Framer Motion", "GSAP"],
+            "Smooth, purposeful motion and scroll-driven interactions built with GSAP and Framer Motion to guide user attention and keep interfaces feeling responsive.",
+        frameworks: ["GSAP", "Framer Motion"],
+    },
+    {
+        id: "backend-development",
+        title: "Backend Development",
+        description:
+            "Scalable REST APIs, authentication, role-based access control, database modeling, Redis caching, and containerized deployments engineered for speed and reliability.",
+        frameworks: ["Node.js", "Express.js", "REST APIs", "PostgreSQL", "MongoDB", "Redis", "Docker"],
     },
     {
         id: "full-stack-development",
         title: "Full-Stack Development",
         description:
-            "Front-end and back-end development, creating a complete and scalable solution for your digital platform. Ensures a cohesive experience from interface to architecture.",
-        frameworks: ["NextJS", "NodeJS", "Javascript", "ReactJS"],
+            "End-to-end web applications uniting frontend interfaces with backend APIs, database schemas, caching, and deployment—built for speed, reliability, and scale.",
+        frameworks: ["Next.js", "TypeScript", "Node.js", "PostgreSQL", "Prisma", "Docker"],
     },
     {
         id: "cms-integration",
@@ -51,7 +51,7 @@ const servicesData: ServiceItem[] = [
         description:
             "Headless CMS integration using Strapi that empowers your team to update and publish content effortlessly without touching code. Clean content schemas and decoupled systems tailored for modern, high-performance web applications.",
         frameworks: ["Strapi", "Headless CMS"],
-    }
+    },
 ];
 
 export default function Services() {

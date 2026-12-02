@@ -18,28 +18,36 @@ const education = [
     },
     {
         degree: "• Diploma in Computer Engineering",
-        college: "Vidyalankar Polytechnic",
+        college: "Vidyalankar Polytechnic, Mumbai",
         year: "2019 – 2022",
     },
 ];
 
 const techStack = [
-
-    "TypeScript",
-    "JavaScript",
-    "Java",
-    "React",
-    "Next.js",
-    "Node.js",
-    "Express",
-    "PostgreSQL",
-    "MongoDB",
-    "MySQL",
-    "Prisma",
-    "Redis",
-    "Docker",
-    "Tailwind CSS",
-    "Git",
+    {
+        category: "Languages",
+        items: ["Java", "TypeScript", "JavaScript"],
+    },
+    {
+        category: "Frontend",
+        items: ["React.js", "Next.js", "Tailwind CSS"],
+    },
+    {
+        category: "Animation",
+        items: ["GSAP", "Framer Motion"],
+    },
+    {
+        category: "Backend",
+        items: ["Node.js", "Express.js", "REST APIs"],
+    },
+    {
+        category: "Databases",
+        items: ["PostgreSQL", "MongoDB", "Redis", "Prisma"],
+    },
+    {
+        category: "Developer Tools",
+        items: ["Docker", "Git", "GitHub", "Linux"],
+    },
 ];
 
 const experience = [
@@ -148,7 +156,7 @@ export default function Experience() {
             {/* Main Centered Container */}
             <div
                 ref={containerRef}
-                className="relative max-w-5xl mx-auto w-full flex flex-col gap-12 md:gap-16 md:-translate-x-12"
+                className="relative max-w-6xl mx-auto w-full flex flex-col gap-12 md:gap-16 md:-translate-x-12"
             >
                 {/* Center Track: Exact 50% center pe icon rahega */}
                 <div className="hidden md:block absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-24 pointer-events-none">
@@ -166,73 +174,79 @@ export default function Experience() {
                 </div>
 
                 {/* 1. Education */}
-                <div className="exp-row flex flex-col md:flex-row items-start group">
-                    <div className="exp-heading w-full md:w-1/2 md:pr-32 md:text-right">
-                        <h2 className="text-xl sm:text-2xl md:text-3xl uppercase tracking-tight font-medium">
-                            EDUCATION
-                        </h2>
+                    <div className="exp-row flex flex-col md:flex-row items-start gap-4 md:gap-0 group">
+                        <div className="exp-heading w-full md:w-1/2 md:pr-32 md:text-right">
+                            <h2 className="text-xl sm:text-2xl md:text-3xl uppercase tracking-tight font-medium">
+                                EDUCATION
+                            </h2>
+                        </div>
+
+                        <div className="exp-content w-full md:w-1/2 md:pl-32 flex flex-col gap-7">
+                            {education.map((item) => (
+                                <div key={item.degree} className="space-y-1.5">
+                                    <p className="text-base sm:text-lg md:text-xl font-medium">{item.degree}</p>
+                                    <p className="text-sm sm:text-base md:text-[17px] opacity-90">— {item.college}</p>
+                                    <p className="text-xs sm:text-[13px] font-mono text-[var(--page-subtle)]">[{item.year}]</p>
+                                </div>
+                            ))}
+                        </div>
                     </div>
 
-                    <div className="exp-content w-full md:w-1/2 md:pl-32 flex flex-col gap-7">
-                        {education.map((item) => (
-                            <div key={item.degree} className="space-y-1.5">
-                                <p className="text-base sm:text-lg md:text-xl font-medium">{item.degree}</p>
-                                <p className="text-sm sm:text-base md:text-[17px] opacity-90">— {item.college}</p>
-                                <p className="text-xs sm:text-[13px] font-mono text-[var(--page-subtle)]">[{item.year}]</p>
+                    {/* 2. Tech Stack */}
+                        <div className="exp-row flex flex-col md:flex-row items-start gap-4 md:gap-0 group">
+                            <div className="exp-heading w-full md:w-1/2 md:pr-32 md:text-right">
+                                <h2 className="text-xl sm:text-2xl md:text-3xl uppercase tracking-tight font-medium">
+                                    Stack
+                                </h2>
                             </div>
-                        ))}
-                    </div>
-                </div>
 
-                {/* 2. Tech Stack */}
-                <div className="exp-row flex flex-col md:flex-row items-start group">
-                    <div className="exp-heading w-full md:w-1/2 md:pr-32 md:text-right">
-                        <h2 className="text-xl sm:text-2xl md:text-3xl uppercase tracking-tight font-medium">
-                            Stack
-                        </h2>
-                    </div>
-
-                    <div className="exp-content w-full md:w-1/2 md:pl-32">
-                        <p className="text-base sm:text-lg md:text-xl leading-relaxed font-normal">
-                            {techStack.join(" / ")}
-                        </p>
-                    </div>
-                </div>
-
-                {/* 3. Experience */}
-                <div className="exp-row flex flex-col md:flex-row items-start group">
-                    <div className="exp-heading w-full md:w-1/2 md:pr-32 md:text-right">
-                        <h2 className="text-xl sm:text-2xl md:text-3xl uppercase tracking-tight font-medium">
-                            Experience
-                        </h2>
-                    </div>
-
-                    <div className="exp-content w-full md:w-1/2 md:pl-32 flex flex-col gap-6">
-                        {experience.map((item) => (
-                            <div key={item.role} className="space-y-1.5">
-                                <p className="text-base sm:text-lg md:text-xl font-medium">{item.role} — {item.company}</p>
-                                <p className="text-xs sm:text-[13px] font-mono text-[var(--page-subtle)]">[{item.duration}]</p>
+                            <div className="exp-content w-full md:w-1/2 md:pl-32 flex flex-col gap-2">
+                                {techStack.map((group) => (
+                                    <p
+                                        key={group.category}
+                                        className="pl-3.5 -indent-3.5 text-sm sm:text-lg md:text-[18px] xl:text-xl leading-relaxed font-normal"
+                                    >
+                                        <span className="font-medium">{group.category}:</span>{" "}
+                                        <span className="opacity-90">{group.items.join(", ")}</span>
+                                    </p>
+                                ))}
                             </div>
-                        ))}
-                    </div>
-                </div>
+                        </div>
 
-                {/* 4. I Can Help You With */}
-                <div className="exp-row flex flex-col md:flex-row items-start group">
-                    <div className="exp-heading w-full md:w-1/2 md:pr-32 md:text-right">
-                        <h2 className="text-xl sm:text-2xl md:text-3xl uppercase tracking-tight font-medium">
-                            I can help you with
-                        </h2>
-                    </div>
+                        {/* 3. Experience */}
+                            <div className="exp-row flex flex-col md:flex-row items-start gap-4 md:gap-0 group">
+                                <div className="exp-heading w-full md:w-1/2 md:pr-32 md:text-right">
+                                    <h2 className="text-xl sm:text-2xl md:text-3xl uppercase tracking-tight font-medium">
+                                        Experience
+                                    </h2>
+                                </div>
 
-                    <div className="exp-content w-full md:w-1/2 md:pl-32">
-                        <p className="text-base sm:text-lg md:text-xl leading-relaxed font-normal">
-                            {help.join(", ")}
-                        </p>
-                    </div>
-                </div>
+                                <div className="exp-content w-full md:w-1/2 md:pl-32 flex flex-col gap-6">
+                                    {experience.map((item) => (
+                                        <div key={item.role} className="space-y-1.5">
+                                            <p className="text-base sm:text-lg md:text-xl font-medium">{item.role} — {item.company}</p>
+                                            <p className="text-xs sm:text-[13px] font-mono text-[var(--page-subtle)]">[{item.duration}]</p>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
 
-            </div>
-        </section>
-    );
+                            {/* 4. I Can Help You With */}
+                                <div className="exp-row flex flex-col md:flex-row items-start gap-4 md:gap-0 group">
+                                    <div className="exp-heading w-full md:w-1/2 md:pr-32 md:text-right">
+                                        <h2 className="text-xl sm:text-2xl md:text-3xl uppercase tracking-tight font-medium">
+                                            I can help you with
+                                        </h2>
+                                    </div>
+
+                                    <div className="exp-content w-full md:w-1/2 md:pl-32">
+                                        <p className="text-base sm:text-lg md:text-xl leading-relaxed font-normal">
+                                            {help.join(", ")}
+                                        </p>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </section>
+                        );
 }
