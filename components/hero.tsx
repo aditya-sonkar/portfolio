@@ -47,7 +47,7 @@ export default function Hero() {
     return (
         <section
             id="hero"
-            className="relative min-h-screen w-full flex flex-col justify-between px-3 sm:px-4 md:px-6 pt-20 sm:pt-24 pb-6 sm:pb-2 overflow-hidden select-none"
+            className="relative min-h-dvh w-full flex flex-col justify-between px-3 sm:px-4 md:px-6 pt-20 sm:pt-24 pb-6 sm:pb-2 overflow-hidden select-none"
         >
             <div />
 

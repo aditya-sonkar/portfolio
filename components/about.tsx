@@ -71,7 +71,7 @@ export default function About() {
                 gsap.fromTo(
                     words,
                     {
-                        opacity: 0.32,
+                        opacity: 0.45,
                     },
                     {
                         opacity: 1,
@@ -107,6 +107,7 @@ export default function About() {
                                 alt="Aditya Sonkar"
                                 width={520}
                                 height={650}
+                                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 380px, 480px"
                                 className="w-full h-full object-cover object-center"
                             />
                         </div>
@@ -121,7 +122,7 @@ export default function About() {
                     >
                         {aboutText.split(" ").map((word, idx) => (
                             <React.Fragment key={idx}>
-                                <span className="reveal-word opacity-30">
+                                <span className="reveal-word opacity-45">
                                     {word}
                                 </span>{" "}
                             </React.Fragment>

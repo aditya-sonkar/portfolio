@@ -47,17 +47,17 @@ const featuredProjects: FeaturedProject[] = [
         isRightAligned: false,
         images: [
             {
-                src: "https://res.cloudinary.com/fqbuycsc/image/upload/q_auto,f_auto/v1795445347/shipnex_path_img.png",
+                src: "https://res.cloudinary.com/fqbuycsc/image/upload/v1795445347/shipnex_path_img.png",
                 alt: "Project preview 1",
             },
             {
-                src: "https://res.cloudinary.com/fqbuycsc/image/upload/q_auto,f_auto/v1795445347/shipnex_img_2.png",
+                src: "https://res.cloudinary.com/fqbuycsc/image/upload/v1795445347/shipnex_img_2.png",
                 alt: "Project preview 2",
             },
         ],
         video: {
-            src: "https://res.cloudinary.com/fqbuycsc/video/upload/q_auto,f_auto/v1795445325/shipnex_proj_vid.mp4",
-            poster: "https://res.cloudinary.com/fqbuycsc/image/upload/q_auto,f_auto/v1795445347/shipnex_path_img.png",
+            src: "https://res.cloudinary.com/fqbuycsc/video/upload/v1795445325/shipnex_proj_vid.mp4",
+            poster: "https://res.cloudinary.com/fqbuycsc/image/upload/v1795445347/shipnex_path_img.png",
         },
     },
     {
@@ -66,24 +66,23 @@ const featuredProjects: FeaturedProject[] = [
         date: "July 2026",
         description:
             "An identity management platform engineered for granular access control, intelligent policy evaluation, and secure enterprise governance.",
-        notice: "Currently rebuilding this website",
         category: "Web",
         colors: ["#af8d4d", "#f0ede1"],
         link: "https://citadel-iam.vercel.app/",
         isRightAligned: true,
         images: [
             {
-                src: "https://res.cloudinary.com/fqbuycsc/image/upload/q_auto,f_auto/v1795445336/citadel_cta.png",
+                src: "https://res.cloudinary.com/fqbuycsc/image/upload/v1796292537/citadel_dashboard_img.png",
                 alt: "Project preview 1",
             },
             {
-                src: "https://res.cloudinary.com/fqbuycsc/image/upload/q_auto,f_auto/v1795445336/citadel_dashboard.png",
+                src: "https://res.cloudinary.com/fqbuycsc/image/upload/v1796292538/citadel_img.png",
                 alt: "Project preview 2",
             },
         ],
         video: {
-            src: "https://res.cloudinary.com/fqbuycsc/video/upload/q_auto,f_auto/v1795445021/citadel.mp4",
-            poster: "https://res.cloudinary.com/fqbuycsc/image/upload/q_auto,f_auto/v1795445336/citadel_dashboard.png",
+            src: "https://res.cloudinary.com/fqbuycsc/video/upload/v1796292372/citadel_vid.mp4",
+            poster: "https://res.cloudinary.com/fqbuycsc/image/upload/v1796292537/citadel_dashboard_img.png",
         },
     },
     {
@@ -98,17 +97,17 @@ const featuredProjects: FeaturedProject[] = [
         isRightAligned: false,
         images: [
             {
-                src: "https://res.cloudinary.com/fqbuycsc/image/upload/q_auto,f_auto/v1795445337/leadmagnet_img1.png",
+                src: "https://res.cloudinary.com/fqbuycsc/image/upload/v1795445337/leadmagnet_img1.png",
                 alt: "Project preview 1",
             },
             {
-                src: "https://res.cloudinary.com/fqbuycsc/image/upload/q_auto,f_auto/v1795445336/leadmagnet_img2.png",
+                src: "https://res.cloudinary.com/fqbuycsc/image/upload/v1795445336/leadmagnet_img2.png",
                 alt: "Project preview 2",
             },
         ],
         video: {
-            src: "https://res.cloudinary.com/fqbuycsc/video/upload/q_auto,f_auto/v1795444987/lead_magnet.mp4",
-            poster: "https://res.cloudinary.com/fqbuycsc/image/upload/q_auto,f_auto/v1795445337/leadmagnet_img1.png",
+            src: "https://res.cloudinary.com/fqbuycsc/video/upload/v1795444987/lead_magnet.mp4",
+            poster: "https://res.cloudinary.com/fqbuycsc/image/upload/v1795445337/leadmagnet_img1.png",
         },
     },
 ];
@@ -190,11 +189,10 @@ function ProjectVideo({ src, poster }: { src: string; poster?: string }) {
         <video
             ref={videoRef}
             src={src}
-            autoPlay
             loop
             muted
             playsInline
-            preload="auto"
+            preload="none"
             poster={poster}
             className="w-full h-full object-cover"
         />
@@ -292,7 +290,7 @@ export default function Projects() {
                                 {/* Project Assets (Images + Video Preview) */}
                                 <div className="w-full lg:w-[58%] flex flex-col gap-4">
                                     {project.video && (
-                                        <div className="w-full aspect-video bg-[#0F0F14] rounded-sm overflow-hidden shadow-sm relative">
+                                        <div className="w-full aspect-video rounded-sm overflow-hidden relative">
                                             <ProjectVideo src={project.video.src} poster={project.video.poster} />
                                         </div>
                                     )}
@@ -301,7 +299,7 @@ export default function Projects() {
                                         {project.images.map((img, idx) => (
                                             <div
                                                 key={idx}
-                                                className="w-full sm:w-48 md:w-56 aspect-video bg-[#0F0F14] rounded-sm overflow-hidden relative group border border-[var(--page-border)] shadow-xs transition-transform duration-300"
+                                                className="w-full sm:w-48 md:w-56 aspect-video rounded-sm overflow-hidden relative group transition-transform duration-300"
                                             >
                                                 {img.src && (
                                                     <Image

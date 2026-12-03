@@ -8,10 +8,10 @@ import dynamic from "next/dynamic";
 import Navbar from "@/components/navbar";
 import Hero from "@/components/hero";
 import About from "@/components/about";
-import Experience from "@/components/experience";
-import Services from "@/components/services";
-import Projects from "@/components/projects";
-import Contact from "@/components/contact";
+const Projects = dynamic(() => import("@/components/projects"));
+const Experience = dynamic(() => import("@/components/experience"));
+const Services = dynamic(() => import("@/components/services"));
+const Contact = dynamic(() => import("@/components/contact"));
 
 const LiquidShader = dynamic(() => import("@/components/LiquidShader"), {
   ssr: false,

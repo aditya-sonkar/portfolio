@@ -155,8 +155,17 @@ export default function LiquidShader({
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    const gl = canvas.getContext("webgl", { alpha: false, antialias: true });
-    if (!gl) return;
+    let cancelled = false;
+    let animationFrameId = 0;
+    let idleId: number | null = null;
+    let timerId: ReturnType<typeof setTimeout> | null = null;
+    let cleanup: (() => void) | undefined;
+
+    const init = () => {
+      if (cancelled) return;
+      const isMobile = window.innerWidth < 768;
+      const gl = canvas.getContext("webgl", { alpha: false, antialias: false });
+      if (!gl) return;
 
     // Compile Shader helper
     const createShader = (type: number, source: string) => {
@@ -255,10 +264,16 @@ export default function LiquidShader({
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
     };
 
+    const resolvedSrc = imageSrc.startsWith("/")
+      ? `/_next/image?url=${encodeURIComponent(imageSrc)}&w=${isMobile ? 750 : 1200}&q=75`
+      : imageSrc;
+
     const image = new Image();
     image.onload = () => uploadTexture(image);
-    image.onerror = (err) => console.error("Shader image failed to load:", imageSrc, err);
-    image.src = imageSrc;
+    image.onerror = () => {
+      if (image.src !== imageSrc) image.src = imageSrc;
+    };
+    image.src = resolvedSrc;
     if (image.complete && image.naturalWidth > 0) {
       uploadTexture(image);
     }
@@ -302,7 +317,7 @@ export default function LiquidShader({
 
     // Responsive Canvas Resizing matching actual canvas dimensions (no vertical stretching)
     const resizeCanvas = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const dpr = window.innerWidth < 768 ? 0.5 : Math.min(window.devicePixelRatio || 1, 1.25);
       const finalWidth = canvas.clientWidth || window.innerWidth || 1920;
       const finalHeight = canvas.clientHeight || window.innerHeight || 1080;
 
@@ -318,7 +333,7 @@ export default function LiquidShader({
 
     // Render Animation Loop with Visibility Optimization
     let isVisible = true;
-    let animationFrameId: number;
+    let lastDrawTime = 0;
     const startTime = performance.now();
 
     const drawFrame = (currentTime: number) => {
@@ -363,7 +378,10 @@ export default function LiquidShader({
 
     const render = (currentTime: number = performance.now()) => {
       if (!isVisible) return;
-      drawFrame(currentTime);
+      if (!isMobile || currentTime - lastDrawTime >= 33) {
+        lastDrawTime = currentTime;
+        drawFrame(currentTime);
+      }
       animationFrameId = requestAnimationFrame(render);
     };
 
@@ -378,22 +396,38 @@ export default function LiquidShader({
 
     render();
 
-    return () => {
-      observer.disconnect();
-      cancelAnimationFrame(animationFrameId);
-      window.removeEventListener("mousemove", handleMouseMove);
-      window.removeEventListener("mouseleave", handleMouseLeave);
-      window.removeEventListener("resize", resizeCanvas);
+      cleanup = () => {
+        observer.disconnect();
+        cancelAnimationFrame(animationFrameId);
+        window.removeEventListener("mousemove", handleMouseMove);
+        window.removeEventListener("mouseleave", handleMouseLeave);
+        window.removeEventListener("resize", resizeCanvas);
 
-      if (program) {
-        gl.deleteProgram(program);
+        if (program) {
+          gl.deleteProgram(program);
+        }
+        if (positionBuffer) {
+          gl.deleteBuffer(positionBuffer);
+        }
+        if (texture) {
+          gl.deleteTexture(texture);
+        }
+      };
+    };
+
+    if (typeof window.requestIdleCallback === "function") {
+      idleId = window.requestIdleCallback(init, { timeout: 450 });
+    } else {
+      timerId = setTimeout(init, 100);
+    }
+
+    return () => {
+      cancelled = true;
+      if (idleId !== null && typeof window.cancelIdleCallback === "function") {
+        window.cancelIdleCallback(idleId);
       }
-      if (positionBuffer) {
-        gl.deleteBuffer(positionBuffer);
-      }
-      if (texture) {
-        gl.deleteTexture(texture);
-      }
+      if (timerId !== null) clearTimeout(timerId);
+      cleanup?.();
     };
   }, [imageSrc]);
 

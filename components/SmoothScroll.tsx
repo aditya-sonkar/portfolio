@@ -14,9 +14,9 @@ export default function SmoothScroll({
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      gsap.registerPlugin(ScrollTrigger);
-    }
+    if (typeof window === "undefined") return;
+    if (!window.matchMedia("(pointer: fine)").matches) return;
+    gsap.registerPlugin(ScrollTrigger);
 
     // Awwwards-grade Lenis configuration using physical Lerp inertia
     const lenis = new Lenis({
