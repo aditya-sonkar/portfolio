@@ -15,6 +15,7 @@ interface FeaturedProject {
     title: string;
     date: string;
     description: string;
+    stack?: string[];
     notice?: string;
     category: string;
     colors: string[];
@@ -40,7 +41,20 @@ const featuredProjects: FeaturedProject[] = [
         title: "Shipnex Logistics Platform",
         date: "June 2026",
         description:
-            "A modern logistics experience built to move businesses forward through smarter shipping, real-time visibility, and seamless digital interactions..",
+            "A multi-tenant logistics platform built to streamline shipment management with real-time tracking, role-based workflows, interactive maps, and AI-powered assistance.",
+        stack: [
+            "Next.js",
+            "TypeScript",
+            "GSAP",
+            "MapLibre GL",
+            "OpenFreeMap",
+            "Node.js",
+            "Express.js",
+            "MongoDB",
+            "Prisma",
+            "Redis",
+            "Gemini API",
+        ],
         category: "Web",
         colors: ["#211e1f", "#e9decb"],
         link: "https://shipnex-live.vercel.app/",
@@ -66,6 +80,19 @@ const featuredProjects: FeaturedProject[] = [
         date: "July 2026",
         description:
             "An identity management platform engineered for granular access control, intelligent policy evaluation, and secure enterprise governance.",
+        stack: [
+            "Next.js",
+            "TypeScript",
+            "TanStack Query",
+            "Framer Motion",
+            "GSAP",
+            "Node.js",
+            "Express.js",
+            "PostgreSQL",
+            "Prisma",
+            "Zod",
+            "Docker",
+        ],
         category: "Web",
         colors: ["#af8d4d", "#f0ede1"],
         link: "https://citadel-iam.vercel.app/",
@@ -91,6 +118,14 @@ const featuredProjects: FeaturedProject[] = [
         date: "September 2026",
         description:
             "A responsive lead-generation platform featuring an interactive multi-step Shopify quote estimator, dynamic pricing calculations, and seamless lead capture.",
+        stack: [
+            "Next.js",
+            "TypeScript",
+            "Framer Motion",
+            "Strapi CMS",
+            "PostgreSQL",
+            "Cloudinary",
+        ],
         category: "Web",
         colors: ["#0a0a0a", "#f8f8f8"],
         link: "https://leadmagnet-live.vercel.app/",
@@ -253,6 +288,12 @@ export default function Projects() {
                                         <p className="text-base sm:text-lg md:text-xl text-[var(--page-muted)] leading-relaxed mt-4 sm:mt-5 font-sans font-normal max-w-xl">
                                             {project.description}
                                         </p>
+                                        {project.stack && project.stack.length > 0 && (
+                                            <p className="mt-4 text-sm md:text-[15px] font-sans text-[var(--page-muted)] leading-relaxed max-w-2xl">
+                                                <span className="font-medium text-[var(--page-fg)]">Stack:</span>{" "}
+                                                {project.stack.join(", ")}
+                                            </p>
+                                        )}
                                         {project.notice && (
                                             <p className="mt-5 text-xs sm:text-[13px] font-mono font-medium uppercase tracking-widest text-[var(--page-accent)]">
                                                 [{project.notice}]
@@ -268,7 +309,7 @@ export default function Projects() {
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             aria-label={`Visit - ${project.title}`}
-                                            className="group inline-flex items-center gap-2.5 sm:gap-3 cursor-pointer text-[var(--page-fg)] hover:opacity-70 transition-opacity duration-200"
+                                            className="group shrink-0 inline-flex items-center gap-2.5 sm:gap-3 cursor-pointer text-[var(--page-fg)] hover:opacity-70 transition-opacity duration-200"
                                         >
                                             <span className="text-lg sm:text-xl md:text-2xl font-sans font-medium uppercase tracking-wide leading-none">
                                                 VISIT

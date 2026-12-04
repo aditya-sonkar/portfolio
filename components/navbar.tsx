@@ -7,7 +7,7 @@ import Link from "next/link";
 const navItems = [
     { href: "/services", label: "Services" },
     { href: "/selected_work", label: "Selected Work" },
-    { href: "https://drive.google.com/file/d/1AgmfGf6Yd8NgK1qnTM8njgOJf6GV3LR5/view?usp=sharing", label: "Resume" },
+    { href: "https://drive.google.com/file/d/1akLVuO_-2HdqBZ5yh-q1_H7jdeVQKeTf/view?usp=sharing", label: "Resume" },
     { href: "/contact", label: "Contact" },
 ]
 

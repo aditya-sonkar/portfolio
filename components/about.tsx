@@ -100,14 +100,14 @@ export default function About() {
 
                 {/* 1. Left: Portrait Headshot Image */}
                 <div ref={imageBoxRef} className="w-full sm:w-[380px] lg:w-[440px] xl:w-[480px] shrink-0">
-                    <div className="w-full aspect-[4/5] overflow-hidden rounded-sm">
+                    <div className="w-full aspect-[4/5] overflow-hidden rounded-[2px]">
                         <div ref={imageRef} className="w-full h-full will-change-transform">
                             <Image
                                 src="/images/aditya_img.jpg"
                                 alt="Aditya Sonkar"
                                 width={520}
                                 height={650}
-                                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 380px, 480px"
+                                unoptimized
                                 className="w-full h-full object-cover object-center"
                             />
                         </div>
