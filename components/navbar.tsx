@@ -53,7 +53,7 @@ export default function Navbar() {
 
     return (
         <header className="absolute top-0 left-0 w-full z-50 font-nunito uppercase">
-            <nav className="flex w-full items-start px-6 py-9">
+            <nav className="flex w-full max-w-[1770px] mx-auto items-start px-6 py-9">
                 <div className="flex flex-1 gap-8 items-center">
                     <motion.div
                         initial="rest"

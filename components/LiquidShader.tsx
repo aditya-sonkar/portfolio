@@ -264,8 +264,10 @@ export default function LiquidShader({
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
     };
 
+    const viewportWidth = window.innerWidth;
+    const texTargetW = isMobile ? 750 : viewportWidth > 2560 ? 3840 : viewportWidth > 1920 ? 2048 : 1200;
     const resolvedSrc = imageSrc.startsWith("/")
-      ? `/_next/image?url=${encodeURIComponent(imageSrc)}&w=${isMobile ? 750 : 1200}&q=75`
+      ? `/_next/image?url=${encodeURIComponent(imageSrc)}&w=${texTargetW}&q=75`
       : imageSrc;
 
     const image = new Image();
@@ -317,7 +319,8 @@ export default function LiquidShader({
 
     // Responsive Canvas Resizing matching actual canvas dimensions (no vertical stretching)
     const resizeCanvas = () => {
-      const dpr = window.innerWidth < 768 ? 0.5 : Math.min(window.devicePixelRatio || 1, 1.25);
+      const w = window.innerWidth;
+      const dpr = w < 768 ? 0.5 : w > 1920 ? Math.min(window.devicePixelRatio || 1, 1.5) : Math.min(window.devicePixelRatio || 1, 1.25);
       const finalWidth = canvas.clientWidth || window.innerWidth || 1920;
       const finalHeight = canvas.clientHeight || window.innerHeight || 1080;
 

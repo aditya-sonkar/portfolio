@@ -169,7 +169,7 @@ export default function Experience() {
     }, []);
 
     return (
-        <section className="flex flex-col px-6 py-16 md:px-16 md:py-24 text-[var(--page-fg-strong)] theme-text">
+        <section className="flex flex-col px-6 py-12 md:px-16 md:py-16 text-[var(--page-fg-strong)] theme-text">
 
             {/* Main Centered Container */}
             <div
@@ -204,7 +204,7 @@ export default function Experience() {
                             <div key={item.degree} className="space-y-1.5">
                                 <p className="text-base sm:text-lg md:text-xl font-medium">{item.degree}</p>
                                 <p className="text-sm sm:text-base md:text-[17px] opacity-90">— {item.college}</p>
-                                <p className="text-xs sm:text-[13px] font-mono text-[var(--page-subtle)]">[{item.year}]</p>
+                                <p className="text-xs sm:text-[13px] font-neue-montreal text-[var(--page-subtle)]">[{item.year}]</p>
                             </div>
                         ))}
                     </div>
@@ -243,7 +243,7 @@ export default function Experience() {
                         {experience.map((item) => (
                             <div key={item.role} className="space-y-1.5">
                                 <p className="text-base sm:text-lg md:text-xl font-medium">{item.role} — {item.company}</p>
-                                <p className="text-xs sm:text-[13px] font-mono text-[var(--page-subtle)]">[{item.duration}]</p>
+                                <p className="text-xs sm:text-[13px] font-neue-montreal text-[var(--page-subtle)]">[{item.duration}]</p>
                             </div>
                         ))}
                     </div>

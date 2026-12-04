@@ -8,7 +8,8 @@ import dynamic from "next/dynamic";
 import Navbar from "@/components/navbar";
 import Hero from "@/components/hero";
 import About from "@/components/about";
-const Projects = dynamic(() => import("@/components/projects"));
+import Projects from "@/components/projects";
+
 const Experience = dynamic(() => import("@/components/experience"));
 const Services = dynamic(() => import("@/components/services"));
 const Contact = dynamic(() => import("@/components/contact"));
@@ -49,8 +50,8 @@ export default function Home() {
       ease: "none",
       scrollTrigger: {
         trigger: containerRef.current,
-        start: "15% top",
-        end: "48% top",
+        start: "8% top",
+        end: "36% top",
         scrub: true,
       },
     });
@@ -68,7 +69,7 @@ export default function Home() {
 
       ScrollTrigger.create({
         trigger: selectedWorkEl,
-        start: "top 62%",
+        start: "top 48%",
         end: "bottom 45%",
         onEnter: setLightTheme,
         onEnterBack: setLightTheme,

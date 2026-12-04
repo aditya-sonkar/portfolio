@@ -55,6 +55,14 @@ const neueMontreal = localFont({
   display: "swap",
 });
 
+const suisseIntl = localFont({
+  src: "./fonts/SuisseIntlTrial-Light.otf",
+  weight: "300",
+  style: "normal",
+  variable: "--font-suisse",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: "Aditya Sonkar - Portfolio",
   description: "Personal Portfolio of Aditya Sonkar - Full Stack Developer",
@@ -68,7 +76,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistMono.variable} ${nunitoSans.variable} ${apparelFont.variable} ${neueMontreal.variable} antialiased`}
+      className={`${geistMono.variable} ${nunitoSans.variable} ${suisseIntl.variable} ${apparelFont.variable} ${neueMontreal.variable} antialiased`}
     >
       <body className="flex flex-col font-sans">
         <SmoothScroll>{children}</SmoothScroll>

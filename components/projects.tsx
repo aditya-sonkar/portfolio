@@ -247,7 +247,7 @@ export default function Projects() {
             ref={sectionRef}
             id="selected_work"
             aria-labelledby="featured-heading"
-            className="w-full text-[var(--page-fg)] theme-text px-6 py-8 md:px-16 md:py-14 overflow-hidden select-none"
+            className="w-full text-[var(--page-fg)] theme-text px-6 py-12 md:px-16 md:py-16 overflow-hidden select-none"
         >
             <div className="max-w-[1770px] mx-auto">
                 {/* Clean Editorial "Selected work" Header */}
@@ -276,7 +276,7 @@ export default function Projects() {
                                 {/* Project Information */}
                                 <div className="w-full lg:w-[38%] flex flex-col justify-between self-stretch">
                                     <div>
-                                        <span className="block text-xs uppercase tracking-widest text-[var(--page-muted)] font-mono mb-3">
+                                        <span className="block text-xs uppercase tracking-widest text-[var(--page-muted)] font-neue-montreal mb-3">
                                             {project.date}
                                         </span>
                                         <h3
@@ -295,7 +295,7 @@ export default function Projects() {
                                             </p>
                                         )}
                                         {project.notice && (
-                                            <p className="mt-5 text-xs sm:text-[13px] font-mono font-medium uppercase tracking-widest text-[var(--page-accent)]">
+                                            <p className="mt-5 text-xs sm:text-[13px] font-neue-montreal font-medium uppercase tracking-widest text-[var(--page-accent)]">
                                                 [{project.notice}]
                                             </p>
                                         )}
@@ -363,8 +363,8 @@ export default function Projects() {
                 </div>
 
                 {/* Remaining Compact Showcases List */}
-                <div className="w-full border-t border-[var(--page-border)] pt-10 md:pt-14">
-                    <h3 className="text-xs uppercase font-mono tracking-widest text-[var(--page-muted)] mb-6">
+                <div className="w-full pt-10 md:pt-14">
+                    <h3 className="text-xs uppercase font-neue-montreal tracking-widest text-[var(--page-muted)] mb-6">
                         Archive / Recent Showcases
                     </h3>
 
@@ -378,24 +378,24 @@ export default function Projects() {
                                     className="group flex items-center justify-between py-4 sm:py-6 gap-4 sm:hover:px-2 transition-all duration-300 cursor-pointer"
                                 >
                                     <div className="flex items-baseline sm:items-center gap-4 sm:gap-10 min-w-0">
-                                        <span className="w-5 sm:w-6 shrink-0 text-xs font-mono text-[var(--page-muted)] font-semibold tabular-nums">
+                                        <span className="w-5 sm:w-6 shrink-0 text-xs font-neue-montreal text-[var(--page-muted)] font-semibold tabular-nums">
                                             {item.number}
                                         </span>
                                         <div className="flex flex-col min-w-0">
                                             <h4 className="text-lg sm:text-2xl md:text-3xl font-sans font-medium tracking-tight text-[var(--page-fg)] group-hover:opacity-75 transition-opacity duration-300 truncate">
                                                 {item.title}
                                             </h4>
-                                            <span className="sm:hidden text-[11px] font-mono uppercase tracking-wider text-[var(--page-subtle)] mt-1">
+                                            <span className="sm:hidden text-[11px] font-neue-montreal uppercase tracking-wider text-[var(--page-subtle)] mt-1">
                                                 {item.date}
                                             </span>
                                         </div>
                                     </div>
 
                                     <div className="flex items-center justify-end gap-6 md:gap-12 shrink-0">
-                                        <span className="hidden sm:inline-block text-xs font-mono uppercase text-[var(--page-muted)]">
+                                        <span className="hidden sm:inline-block text-xs font-neue-montreal uppercase text-[var(--page-muted)]">
                                             {item.date}
                                         </span>
-                                        <span className="hidden md:inline-block text-xs font-mono uppercase text-[var(--page-muted)]">
+                                        <span className="hidden md:inline-block text-xs font-neue-montreal uppercase text-[var(--page-muted)]">
                                             {item.tech}
                                         </span>
 

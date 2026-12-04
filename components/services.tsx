@@ -162,7 +162,7 @@ export default function Services() {
             ref={containerRef}
             id="services"
             aria-labelledby="services-heading"
-            className="relative z-10 w-full text-[var(--page-fg)] fill-current theme-text py-8 md:py-14 px-6 md:px-16 overflow-hidden selection:bg-[#e6e7e0] selection:text-[#0F0F14]"
+            className="relative z-10 w-full text-[var(--page-fg)] fill-current theme-text px-6 py-12 md:px-16 md:py-16 overflow-hidden selection:bg-[#e6e7e0] selection:text-[#0F0F14]"
         >
             <div className="max-w-[1770px] mx-auto">
                 <div className="w-full mb-6 md:mb-10">

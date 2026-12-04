@@ -7,7 +7,7 @@ export default function Contact() {
     return (
         <section
             id="contact"
-            className="w-full text-[var(--page-fg)] theme-text px-6 md:px-16 pt-10 md:pt-14 pb-6 md:pb-8 relative overflow-hidden select-none"
+            className="w-full text-[var(--page-fg)] theme-text px-6 pt-12 pb-6 md:px-16 md:pt-16 md:pb-8 relative overflow-hidden select-none"
         >
             <div className="w-full max-w-[1770px] mx-auto flex flex-col gap-6 md:gap-8">
                 {/* Main Headline & Subtitle - Left Aligned */}
